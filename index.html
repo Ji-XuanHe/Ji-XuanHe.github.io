@@ -1,511 +1,276 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ji-Xuan He</title>
-<meta name="description" content="Ji-Xuan He — PhD student at Xi'an Jiaotong University, working on low-light super-resolution and hyperspectral reconstruction.">
+<meta name="description" content="Ji-Xuan He — Ph.D. student at Xi'an Jiaotong University, working on low-light image super-resolution and hyperspectral image reconstruction.">
+<script>
+  /* Pick the language before first paint: ?lang= in the URL > saved choice > browser language. */
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var lang = new URLSearchParams(location.search).get('lang') || saved;
+    if (lang !== 'en' && lang !== 'zh') lang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+    root.setAttribute('data-lang', lang);
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Non-blocking: if Google Fonts is slow or unreachable, the system fonts below are used. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap"></noscript>
 <style>
   :root {
     --text: #222;
     --muted: #666;
     --accent: #8b1a1a;
     --border: #e5e5e5;
-    --bg: #ffffff;
-    --bg-soft: #fafafa;
+    --serif: "Lora", Georgia, "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    margin: 0;
+    font-family: var(--serif);
     font-size: 16px;
     line-height: 1.65;
     color: var(--text);
-    background: var(--bg);
-    margin: 0;
-    padding: 0;
+    background: #fff;
   }
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 48px 32px 80px;
-  }
+  html[data-lang="zh"] body { line-height: 1.8; }
+  /* Each translatable piece exists in both languages; the inactive one is hidden. */
+  html:not([data-lang="zh"]) .zh,
+  html[data-lang="zh"] .en { display: none !important; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  sup { line-height: 0; }
+  .container { max-width: 840px; margin: 0 auto; padding: 20px 24px 64px; }
 
-  /* Header */
-  header {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    gap: 32px;
-    align-items: start;
-    margin-bottom: 32px;
-  }
-  .photo {
-    width: 160px;
-    height: 200px;
-    background: var(--bg-soft);
+  /* Language switch */
+  .topbar { display: flex; justify-content: flex-end; }
+  .lang-toggle {
+    padding: 2px 12px;
     border: 1px solid var(--border);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border-radius: 999px;
+    background: none;
     color: var(--muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font: 13px/1.6 var(--sans);
+    cursor: pointer;
   }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .header-info h1 {
-    font-size: 28px;
-    font-weight: 600;
-    margin: 0 0 8px;
-    letter-spacing: 0.3px;
-  }
-  .header-info .affiliation {
-    color: var(--muted);
-    margin: 0 0 14px;
-    font-size: 15px;
-  }
-  .header-info .affiliation a { color: var(--text); }
-  .links {
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-  }
-  .links a {
-    margin-right: 14px;
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .links a:hover { text-decoration: underline; }
+  .lang-toggle:hover { color: var(--text); border-color: #bbb; }
 
-  /* Bio */
-  .bio { margin: 0 0 36px; }
-  .bio p { margin: 0 0 12px; }
+  /* Intro */
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: start; margin-top: 8px; }
+  .name { margin: 0 0 2px; font-size: 32px; font-weight: 600; letter-spacing: 0.2px; }
+  .role { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  .intro p.bio { margin: 0 0 12px; }
+  .links { margin: 16px 0 0; font: 14px var(--sans); }
+  .links .sep { color: #bbb; margin: 0 6px; }
+  .photo { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin-top: 8px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transform-origin: 56% 36%; display: block; }
 
-  /* Section */
-  section { margin-top: 42px; }
-  h2 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0 0 16px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-    letter-spacing: 0.3px;
-  }
+  /* Sections */
+  section { margin-top: 40px; }
+  h2 { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 20px; font-weight: 600; }
+  .note { margin: -4px 0 8px; color: var(--muted); font: 13px var(--sans); }
+  .date { color: var(--muted); font: 13px/1.9 var(--sans); }
+  .dated { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .dated li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 3px 0; }
 
-  /* News */
-  .news {
-    max-height: 260px;
-    overflow-y: auto;
-    padding-right: 8px;
-    font-size: 15px;
-  }
-  .news ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .news li {
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border);
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 12px;
-  }
-  .news li:last-child { border-bottom: none; }
-  .news .date {
-    color: var(--muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    padding-top: 2px;
-  }
+  /* Publications and projects */
+  .pub { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; }
+  .pub + .pub { border-top: 1px solid #f2f2f2; }
+  .thumb { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 4px; background: #fff; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; padding: 4px; object-fit: contain; display: block; }
+  .title { display: block; margin-bottom: 2px; color: var(--text); font-weight: 600; line-height: 1.45; }
+  a.title:hover { color: var(--accent); text-decoration: none; }
+  .authors { color: var(--muted); font-size: 14px; }
+  .authors b { color: var(--text); font-weight: 600; }
+  .venue { font-size: 14px; font-style: italic; }
+  .venue strong { color: var(--accent); font-style: normal; }
+  .plinks { margin-top: 2px; font: 13px var(--sans); }
+  .plinks a { margin-right: 10px; }
+  .summary { margin: 6px 0 0; font-size: 14px; }
+  .project { padding: 10px 0; }
+  .exp { padding: 6px 0; }
+  .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; }
+  .exp-head b { font-weight: 600; }
+  .exp-goal { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .exp-points { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
+  .exp-points li { margin: 4px 0; }
+  .exp-points b { font-weight: 600; }
 
-  /* Project Card */
-  .project-card {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 28px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .project-card:last-child { border-bottom: none; }
-  .project-thumb {
-    width: 280px;
-    height: 160px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .project-title {
-    font-weight: 600;
-    font-size: 17px;
-    margin: 0 0 8px;
-    color: var(--text);
-  }
-  .project-venue {
-    font-style: italic;
-    font-size: 14px;
-    color: var(--muted);
-    margin: 0 0 10px;
-  }
-  .project-venue .badge {
-    font-style: normal;
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    padding: 1px 6px;
-    border-radius: 3px;
-    margin-left: 6px;
-    vertical-align: 1px;
-  }
-  .project-desc {
-    font-size: 14px;
-    color: var(--text);
-    margin: 0 0 10px;
-    line-height: 1.6;
-  }
-  .project-links {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-  }
-  .project-links a {
-    color: var(--accent);
-    text-decoration: none;
-    margin-right: 14px;
-  }
-  .project-links a:hover { text-decoration: underline; }
-
-  /* Open Source Card */
-  .open-source-card {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .open-source-card:last-child { border-bottom: none; }
-
-  /* Papers */
-  .pub {
-    padding: 20px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .pub:last-child { border-bottom: none; }
-  .pub-title {
-    font-weight: 600;
-    font-size: 16px;
-    margin: 0 0 6px;
-    color: var(--text);
-  }
-  .pub-title a { color: inherit; text-decoration: none; }
-  .pub-title a:hover { color: var(--accent); }
-  .pub-authors {
-    font-size: 14px;
-    color: var(--muted);
-    margin: 0 0 4px;
-  }
-  .pub-authors .me { color: var(--text); font-weight: 600; }
-  .pub-venue {
-    font-style: italic;
-    font-size: 14px;
-    color: var(--text);
-    margin: 0 0 8px;
-  }
-  .pub-links {
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-  }
-  .pub-links a {
-    color: var(--accent);
-    text-decoration: none;
-    margin-right: 14px;
-  }
-  .pub-links a:hover { text-decoration: underline; }
-
-  /* Education / Honors / Service list */
-  .list-block ul {
-    padding-left: 20px;
-    margin: 0;
-  }
-  .list-block li { margin-bottom: 8px; }
-  .list-block .date {
-    color: var(--muted);
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    margin-right: 8px;
-  }
-
-  /* Footer */
-  footer {
-    margin-top: 64px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    color: var(--muted);
-    text-align: center;
-  }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font: 12px var(--sans); text-align: center; }
 
   @media (max-width: 640px) {
-    .container { padding: 32px 20px 60px; }
-    header { grid-template-columns: 1fr; gap: 20px; }
-    .photo { width: 140px; height: 175px; }
-    .project-card { grid-template-columns: 1fr; }
-    .project-thumb { width: 100%; height: 160px; }
-    .news li { grid-template-columns: 80px 1fr; }
+    .container { padding: 16px 16px 48px; }
+    .intro { grid-template-columns: 1fr; gap: 12px; }
+    .photo { order: -1; width: 112px; height: 112px; margin-top: 0; }
+    .pub { grid-template-columns: 1fr; gap: 10px; }
+    .thumb { max-width: 360px; }
+    .dated li { grid-template-columns: 80px minmax(0, 1fr); }
   }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <header>
-    <div class="photo">
-      <img src="assets/photo.png" alt="Ji-Xuan He">
-    </div>
-    <div class="header-info">
-      <h1>Ji-Xuan He</h1>
-      <p class="affiliation">
-        Ph.D. Student (2026–), <a href="http://www.xjtu.edu.cn/" target="_blank">Xi'an Jiaotong University</a><br>
-        School of Computer Science and Technology
-      </p>
-      <div class="links">
-        <a href="mailto:jixuanhe.xjtu@gmail.com">Email</a>
-        <a href="https://github.com/Ji-XuanHe" target="_blank">GitHub</a>
-        <a href="https://scholar.google.com/" target="_blank">Google Scholar</a>
-        <a href="assets/cv.pdf" target="_blank">CV</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="bio">
-    <p>
-      I am a Ph.D. student (direct enrollment) at the School of Computer Science and Technology,
-      <a href="http://www.xjtu.edu.cn/" target="_blank">Xi'an Jiaotong University</a>, starting in 2026.
-      Before that, I was an undergraduate at <a href="https://www.hfut.edu.cn/" target="_blank">Hefei University of Technology</a>.
-      My research focuses on <strong>computer vision</strong>, particularly low-light image super-resolution
-      and hyperspectral image reconstruction.
-    </p>
-    <p>
-      I am broadly interested in building robust vision models that can recover fine structural and
-      spectral details under challenging imaging conditions. My recent work explores:
-    </p>
-    <ul style="margin:0 0 14px;padding-left:20px;font-size:15px;">
-      <li><strong>Physics-informed degradation modeling</strong> for real-world super-resolution.</li>
-      <li><strong>Plug-and-play spectral refinement modules</strong> for hyperspectral imaging.</li>
-      <li><strong>Limited paired data learning</strong> via semi-supervised and unsupervised strategies.</li>
-      <li><strong>Vision-Language Agent</strong> for robust visual understanding and reasoning.</li>
-    </ul>
-    <p>
-      Please feel free to reach out if you are interested in related topics or potential collaborations.
-    </p>
+  <div class="topbar">
+    <button class="lang-toggle" id="lang-toggle" type="button"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
   </div>
 
-    <section>
-    <h2>📰 News</h2>
-    <div class="news">
-      <ul>
-        <li><span class="date">2026.04</span><span>🎉 ICME 2026 acceptance notification.</span></li>
-        
+  <header class="intro">
+    <div>
+      <h1 class="name">Ji-Xuan He</h1>
+      <p class="role"><span class="en">Ph.D. Student, Xi'an Jiaotong University</span><span class="zh">西安交通大学 · 博士研究生</span></p>
+      <p class="bio en">
+        I am a Ph.D. student at the School of Computer Science and Technology,
+        <a href="http://www.xjtu.edu.cn/" target="_blank" rel="noopener">Xi'an Jiaotong University</a>, which I joined in 2026
+        through direct Ph.D. enrollment. Before that, I received my B.Eng. from
+        <a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener">Hefei University of Technology</a>.
+      </p>
+      <p class="bio zh">
+        我是<a href="http://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>计算机科学与技术学院的直博生，2026 年入学；本科毕业于<a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener">合肥工业大学</a>。
+      </p>
+      <p class="bio en">
+        My research focuses on computer vision, particularly <strong>low-light image super-resolution</strong> and
+        <strong>hyperspectral image reconstruction</strong>. I am also interested in physics-informed degradation modeling,
+        learning with limited paired data, and vision-language agents. Please feel free to reach out about related topics or
+        potential collaborations.
+      </p>
+      <p class="bio zh">
+        研究方向为计算机视觉，主要关注<strong>低光照图像超分辨率</strong>与<strong>高光谱图像重建</strong>，也关注物理先验的退化建模、有限配对数据学习以及视觉-语言智能体。欢迎就相关方向交流与合作。
+      </p>
+      <p class="links">
+        <a href="mailto:jixuanhe.xjtu@gmail.com"><span class="en">Email</span><span class="zh">邮箱</span></a><span class="sep">/</span><a href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a><span class="sep">/</span><a href="https://github.com/Ji-XuanHe" target="_blank" rel="noopener">GitHub</a><span class="sep">/</span><a href="assets/cv.pdf" target="_blank" rel="noopener"><span class="en">CV</span><span class="zh">简历</span></a>
+      </p>
+    </div>
+    <div class="photo"><img src="assets/photo.png" alt="Ji-Xuan He" width="940" height="939"></div>
+  </header>
+
+  <section>
+    <h2><span class="en">Education</span><span class="zh">教育经历</span></h2>
+    <ul class="dated">
+      <li><span class="date"><span class="en">2026 – now</span><span class="zh">2026 – 至今</span></span><span><span class="en">Ph.D. in Computer Science, Xi'an Jiaotong University (direct Ph.D.)</span><span class="zh">西安交通大学，计算机科学与技术，博士（直博）</span></span></li>
+      <li><span class="date">2022 – 2026</span><span><span class="en">B.Eng., Hefei University of Technology</span><span class="zh">合肥工业大学，工学学士</span></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="en">News</span><span class="zh">动态</span></h2>
+    <ul class="dated">
+      <li><span class="date">2026.04</span><span><span class="en">🎉 ICME 2026 acceptance notification.</span><span class="zh">🎉 收到 ICME 2026 录用通知。</span></span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="en">Publications</span><span class="zh">论文</span></h2>
+    <p class="note"><span class="en">&dagger; Equal contribution &nbsp;·&nbsp; * Corresponding author</span><span class="zh">&dagger; 共同第一作者 &nbsp;·&nbsp; * 通讯作者</span></p>
+
+    <div class="pub">
+      <a class="thumb" href="assets/omnihsr-framework.png" target="_blank" rel="noopener"><img src="assets/omnihsr-framework.png" alt="OmniHSR framework" loading="lazy"></a>
+      <div>
+        <a class="title" href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators</a>
+        <div class="authors"><b>Ji-Xuan He</b>, Guohang Zhuang, Bo Junge, Tingyi Li, Chen Ling, Miaomiao Cai, Yanan Qiao<sup>*</sup>, Xiujin Liu, Junfeng Fang</div>
+        <div class="venue"><span class="en">Under review</span><span class="zh">审稿中</span></div>
+        <div class="plinks"><a href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">[arXiv]</a><a href="https://arxiv.org/pdf/2609.39926" target="_blank" rel="noopener">[PDF]</a></div>
+        <p class="summary en">One model for cross-sensor, arbitrary-scale hyperspectral super-resolution that predicts band-shared spatial operators instead of spectral values.</p>
+        <p class="summary zh">预测各波段共享的空间算子而非光谱值，用一个模型实现跨传感器、任意倍率的高光谱超分辨率。</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <a class="thumb" href="assets/dtp-framework.png" target="_blank" rel="noopener"><img src="assets/dtp-framework.png" alt="DTP framework" loading="lazy"></a>
+      <div>
+        <a class="title" href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution</a>
+        <div class="authors"><b>Ji-Xuan He</b><sup>&dagger;</sup>, Jia-Cheng Zhao<sup>&dagger;</sup>, Feng-Qi Cui<sup>*</sup>, Jinyang Huang<sup>*</sup>, Yang Liu, Sirui Zhao, Meng Li, Zhi Liu</div>
+        <div class="venue">IEEE International Conference on Multimedia &amp; Expo (<strong>ICME</strong>), 2026</div>
+        <div class="plinks"><a href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">[arXiv]</a><a href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">[Code]</a><a href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">[Dataset]</a></div>
+        <p class="summary en">A frequency-aware framework that decouples luminance and texture, restores each in a dedicated path, and recomposes them for low-light image super-resolution.</p>
+        <p class="summary zh">频率感知框架：将亮度与纹理解耦后分路恢复，再重组完成低光照图像超分辨率。</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <a class="thumb" href="assets/sr2net-pipeline.png" target="_blank" rel="noopener"><img src="assets/sr2net-pipeline.png" alt="SR²-Net pipeline" loading="lazy"></a>
+      <div>
+        <a class="title" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</a>
+        <div class="authors"><b>Ji-Xuan He</b><sup>&dagger;</sup>, Guohang Zhuang<sup>&dagger;</sup>, Bo Junge, Chen Ling, Tingyi Li, Yanan Qiao<sup>*</sup>, Miaomiao Cai, Junfeng Fang</div>
+        <div class="venue"><span class="en">Under review</span><span class="zh">审稿中</span></div>
+        <div class="plinks"><a href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">[arXiv]</a><a href="https://arxiv.org/pdf/2601.21338" target="_blank" rel="noopener">[PDF]</a><a href="https://github.com/JXVision/SR2-Net" target="_blank" rel="noopener">[Code]</a></div>
+        <p class="summary en">SR²-Net, a model-agnostic rectifier that corrects the residual spectral errors of any super-resolution backbone using only its output.</p>
+        <p class="summary zh">SR²-Net：与主干网络无关的光谱校正器，仅依据主干输出即可修正任意超分模型的残余光谱误差。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="en">Internship</span><span class="zh">实习经历</span></h2>
+    <div class="exp">
+      <div class="exp-head">
+        <span><b class="en">Algorithm Intern</b><b class="zh">算法实习生</b> · <span class="en">K2-Lab</span><span class="zh">杭州攀峰智能科技有限公司</span></span>
+        <span class="date">2026.01 – 2026.07</span>
+      </div>
+      <p class="exp-goal en">Goal: turn viral e-commerce videos into knowledge that downstream video-generation agents can use.</p>
+      <ul class="exp-points en">
+        <li><b>Video-analysis agent.</b> Built from scratch on the company's multi-agent platform: seven tools run a six-stage analysis
+          (strategy blueprint → segment map → key shots → effectiveness → AI reproducibility → learning card), with per-stage schema
+          validation and cross-stage consistency checks, tested both offline and against the real multimodal API.</li>
+        <li><b>Experience distillation.</b> Built an offline training console that re-reviews each analysis with an agent and extracts
+          transferable lessons with applicable / inapplicable conditions and confidence scores; lessons above an 86% confidence threshold
+          are promoted automatically, while uncertain or risk-sensitive ones go to human review.</li>
+        <li><b>Results.</b> Processed 1,219 real e-commerce videos into 5,022 distilled experience entries. The experience library and
+          video analyses were delivered to the team, who incorporated them into the production pipeline.</li>
+      </ul>
+      <p class="exp-goal zh">目标：把爆款带货视频拆解成下游视频生成 Agent 能直接使用的知识。</p>
+      <ul class="exp-points zh">
+        <li><b>视频分析 Agent：</b>在公司多智能体平台上从零搭建，用 7 个工具完成六阶段拆解（策略蓝图 → 推进段 → 关键镜头 → 有效性 → AI 可复现性 → 经验卡），每个阶段都有 schema 校验与跨阶段一致性检查，并分别做了离线测试和真实多模态接口测试。</li>
+        <li><b>经验蒸馏：</b>搭建离线训练台，用 Agent 对拆解结果做二次 Review，提炼出带「适用 / 不适用条件」和置信度的可迁移经验；置信度高于 86% 的自动沉淀，不确定或涉及风险的交给人工审核。</li>
+        <li><b>结果：</b>处理 1219 条真实带货视频，沉淀 5022 条经验；经验库与拆解产物交付团队，由团队落地到生产链路。</li>
       </ul>
     </div>
   </section>
 
-<section>
-    <h2>📑 Research Projects</h2>
-
-    <div class="project-card">
-      <div class="project-thumb" style="background-image:url('assets/omnihsr-framework.png');background-size:cover;background-position:center;" title="OmniHSR framework"></div>
-      <div>
-        <p class="project-title">📄 Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators</p>
-        <p class="project-venue">
-          Under review.
-        </p>
-        <p class="project-desc">
-          OmniHSR is a single model for cross-sensor, arbitrary-scale hyperspectral super-resolution that predicts band-shared spatial operators rather than spectral values. Cross-Spectral Mapping (<strong>CSM</strong>) resamples inputs with any number of bands to fixed reference positions and predicts local operators with Gaussian supports. Continuous Operator-Field Reconstruction (<strong>COFR</strong>) composes these operators into a continuous field and applies them to all original bands for arbitrary-scale reconstruction. Trained solely on ARAD with only 0.538M parameters, it outperforms all directly transferred baselines on six unseen datasets without target-domain training data or adaptation, with up to 36&times; faster inference.
-        </p>
-        <p class="project-links">
-          <a href="https://arxiv.org/abs/2609.39926" target="_blank">[arXiv]</a>
-        </p>
-      </div>
+  <section>
+    <h2><span class="en">Open Source</span><span class="zh">开源项目</span></h2>
+    <div class="project">
+      <a class="title" href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank" rel="noopener"><span class="en">CV → Multimodal LLM: Interactive Learning Roadmap</span><span class="zh">CV → 多模态大模型：交互式学习路线</span></a>
+      <div class="plinks"><a href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank" rel="noopener">[<span class="en">Demo</span><span class="zh">在线体验</span>]</a><a href="https://github.com/Ji-XuanHe/CV-Multimodal-LLM" target="_blank" rel="noopener">[GitHub]</a></div>
+      <p class="summary en">A 9-week, day-by-day roadmap from deep-learning foundations to multimodal LLMs and vision agents, with <em>nano-mllm</em>: 24 CPU-runnable scripts that build up to a tiny VLM.</p>
+      <p class="summary zh">9 周、按天细化的学习路线，从深度学习基础到多模态大模型与视觉智能体；配套 <em>nano-mllm</em>：24 个可在 CPU 上运行的脚本，逐步搭建出一个微型 VLM。</p>
     </div>
-
-    <div class="project-card">
-      <div class="project-thumb" style="background-image:url('https://github.com/JXVision/DTP/raw/main/assets/framework.png');background-size:cover;background-position:center;" title="DTP framework"></div>
-      <div>
-        <p class="project-title">📄 Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution</p>
-        <p class="project-venue">
-          IEEE International Conference on Multimedia &amp; Expo (ICME), 2026
-          <span class="badge">ICME 2026</span>
-        </p>
-        <p class="project-desc">
-          A three-stage low-light image super-resolution framework. (<strong>FSD</strong>) separates the input into low-frequency luminance and high-frequency texture components. (<strong>SDR</strong>) contains a bio-inspired luminance enhancer and a hierarchical texture denoiser. (<strong>CSR</strong>) fuses enhanced luminance and restored texture to reconstruct the final high-resolution output. Trained and evaluated on the RELLISUR dataset.
-        </p>
-        <p class="project-links">
-          <a href="https://arxiv.org/abs/2603.27301" target="_blank">[arXiv]</a>
-          <a href="https://github.com/JXVision/DTP" target="_blank">[code]</a>
-          <a href="https://github.com/JXVision/DTP" target="_blank">[dataset]</a>
-        </p>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-thumb" style="background-image:url('assets/sr2net-pipeline.png');background-size:cover;background-position:center;" title="SR²-Net pipeline"></div>
-      <div>
-        <p class="project-title">📄 Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</p>
-        <p class="project-venue">
-          Under review.
-        </p>
-        <p class="project-desc">
-          SR²-Net is a model-agnostic rectifier that corrects residual spectral errors using only the backbone's output, leaving the backbone architecture untouched. Following an enhance-then-rectify pipeline, Hierarchical Spectral-Spatial Synergy Attention (<strong>H-S³A</strong>) reinforces cross-band interactions, while Mode-Constrained Rectification (<strong>MCR</strong>) confines the correction to a learned compact spectral subspace. Across five CNN, Transformer, and diffusion backbones, one fixed configuration improves spectral fidelity in every reported setting; averaged over thirty in-domain settings, it removes 22.6% of the residual spectral error with only 0.048M extra parameters.
-        </p>
-        <p class="project-links">
-          <a href="https://arxiv.org/abs/2601.21338" target="_blank">[arXiv]</a>
-          <a href="https://github.com/JXVision/SR2-Net" target="_blank">[code]</a>
-        </p>
-      </div>
+    <div class="project">
+      <a class="title" href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener">CCG-Paper: <span class="en">Multi-Model Collaborative System for Conference Paper Writing</span><span class="zh">面向顶会论文写作的多模型协作系统</span></a>
+      <div class="plinks"><a href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener">[GitHub]</a></div>
+      <p class="summary en">Claude Code, Codex, and Gemini working together on paper writing, reviewing, and rebuttal, with built-in quality gates.</p>
+      <p class="summary zh">让 Claude Code、Codex 与 Gemini 协作完成论文写作、审稿与 rebuttal，并内置质量关卡。</p>
     </div>
   </section>
 
   <section>
-    <h2>🛠️ Open Source</h2>
-
-    <div class="open-source-card">
-        <p class="project-title">📘 CV &rarr; Multimodal LLM &middot; Interactive Learning Roadmap</p>
-        <p class="project-venue">
-          Tutorial &middot; GitHub Pages
-        </p>
-        <p class="project-desc">
-          A fine-grained, day-by-day interactive roadmap (9 weeks / 45 days) that goes from deep-learning foundations through LLMs and CLIP to Multimodal LLMs (MLLM) and vision agents. It ships with <strong>nano-mllm</strong>, a companion codebase of 24 self-contained, CPU-runnable scripts that build up from one-line numpy autograd to a tiny VLM that captions images &mdash; covering SFT / GRPO / OPD / DPO / LoRA post-training, CLIP and vision encoders, and degradation-aware visual token compression with honest multi-seed ablations. Features a built-in paper-reading side panel, scroll-spy navigation, and local progress tracking.
-        </p>
-        <p class="project-links">
-          <a href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank">[Live Demo]</a>
-          <a href="https://github.com/Ji-XuanHe/CV-Multimodal-LLM" target="_blank">[GitHub]</a>
-        </p>
-    </div>
-
-    <div class="open-source-card">
-        <p class="project-title">💻 CCG-Paper: Multi-Model Collaborative System for Conference Paper Writing</p>
-        <p class="project-venue">
-          Open Source
-        </p>
-        <p class="project-desc">
-          A multi-model collaborative system for academic paper writing, supporting NeurIPS / ICML / ICLR / ACL / CVPR / AAAI / KDD / TPAMI etc. Integrates Claude Code, Codex, and Gemini for end-to-end paper writing, reviewing, and rebuttal workflows with built-in quality gates.
-        </p>
-        <p class="project-links">
-          <a href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank">[GitHub]</a>
-        </p>
-    </div>
-  </section>
-
-  <section>
-    <h2>📚 Publications</h2>
-    <p style="font-size:13px;color:var(--muted);font-family:'Inter',sans-serif;margin-top:-8px;margin-bottom:20px;">&dagger; Equal contribution &nbsp;&middot;&nbsp; * Corresponding author</p>
-
-    <div class="pub">
-      <p class="pub-title">
-        Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators
-      </p>
-      <p class="pub-authors">
-        <span class="me">Ji-Xuan He</span>,
-        Guohang Zhuang,
-        Bo Junge,
-        Tingyi Li,
-        Chen Ling,
-        Miaomiao Cai,
-        Yanan Qiao<sup>*</sup>,
-        Xiujin Liu,
-        Junfeng Fang
-      </p>
-      <p class="pub-venue">
-        Under review.
-      </p>
-      <p class="pub-links">
-        <a href="https://arxiv.org/abs/2609.39926" target="_blank">[arXiv]</a>
-      </p>
-    </div>
-
-    <div class="pub">
-      <p class="pub-title">
-        Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution
-      </p>
-      <p class="pub-authors">
-        <span class="me">Ji-Xuan He</span><sup>&dagger;</sup>,
-        Jia-Cheng Zhao<sup>&dagger;</sup>,
-        Feng-Qi Cui<sup>*</sup>,
-        Jinyang Huang<sup>*</sup>,
-        Yang Liu,
-        Sirui Zhao,
-        Meng Li,
-        Zhi Liu
-      </p>
-      <p class="pub-venue">
-        IEEE International Conference on Multimedia &amp; Expo (ICME), 2026
-      </p>
-      <p class="pub-links">
-        <a href="https://arxiv.org/abs/2603.27301" target="_blank">[arXiv]</a>
-        <a href="https://github.com/JXVision/DTP" target="_blank">[code]</a>
-        <a href="https://github.com/JXVision/DTP" target="_blank">[dataset]</a>
-      </p>
-    </div>
-
-    <div class="pub">
-      <p class="pub-title">
-        Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution
-      </p>
-      <p class="pub-authors">
-        <span class="me">Ji-Xuan He</span><sup>&dagger;</sup>,
-        Guohang Zhuang<sup>&dagger;</sup>,
-        Bo Junge,
-        Chen Ling,
-        Tingyi Li,
-        Yanan Qiao<sup>*</sup>,
-        Miaomiao Cai,
-        Junfeng Fang
-      </p>
-      <p class="pub-venue">
-        Under review.
-      </p>
-      <p class="pub-links">
-        <a href="https://arxiv.org/abs/2601.21338" target="_blank">[arXiv]</a>
-        <a href="https://github.com/JXVision/SR2-Net" target="_blank">[code]</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="list-block">
-    <h2>🎓 Education</h2>
-    <ul>
-      <li><span class="date">2026 – present</span> Ph.D. in Computer Science, <a href="http://www.xjtu.edu.cn/" target="_blank">Xi'an Jiaotong University</a> (direct Ph.D. enrollment).</li>
-      <li><span class="date">2022 – 2026</span> B.Eng., <a href="https://www.hfut.edu.cn/" target="_blank">Hefei University of Technology</a>.</li>
-    </ul>
-  </section>
-
-  <section class="list-block">
-    <h2>🏆 Honors &amp; Awards</h2>
-    <ul>
-      <li><span class="date">2023</span> National Scholarship, 2022–2023 academic year.</li>
-      <li><span class="date">2026</span> Direct Ph.D. enrollment at Xi'an Jiaotong University.</li>
-      <li><span class="date">2026</span> ICME 2026 acceptance.</li>
-    </ul>
-  </section>
-
-  <section class="list-block">
-    <h2>🔬 Research Interests</h2>
-    <ul>
-      <li>Low-light image super-resolution</li>
-      <li>Hyperspectral image reconstruction</li>
-      <li>Physics-informed deep learning for image restoration</li>
-      <li>Semi-supervised / unsupervised learning with limited paired data</li>
-      <li>Vision-Language Agent &nbsp;/&nbsp; Multimodal Large Language Models</li>
-      <li>Agent-based perception for real-world vision tasks</li>
+    <h2><span class="en">Honors &amp; Awards</span><span class="zh">荣誉奖项</span></h2>
+    <ul class="dated">
+      <li><span class="date">2026</span><span><span class="en">Direct Ph.D. admission, Xi'an Jiaotong University</span><span class="zh">西安交通大学直博录取</span></span></li>
+      <li><span class="date">2023</span><span><span class="en">National Scholarship (2022–2023)</span><span class="zh">国家奖学金（2022–2023 学年）</span></span></li>
     </ul>
   </section>
 
   <footer>
-    © 2026 Ji-Xuan He &nbsp;·&nbsp; Last updated: October 2026
+    © 2026 Ji-Xuan He &nbsp;·&nbsp; <span class="en">Last updated: October 2026</span><span class="zh">最后更新：2026 年 10 月</span>
   </footer>
 </div>
+
+<script>
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    root.setAttribute('data-lang', next);
+    root.lang = next === 'zh' ? 'zh-CN' : 'en';
+    try { localStorage.setItem('lang', next); } catch (e) {}
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  });
+</script>
 </body>
 </html>
