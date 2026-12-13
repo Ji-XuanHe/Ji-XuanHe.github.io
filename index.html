@@ -1,276 +1,416 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
+<!doctype html>
+<html lang="en" data-lang="en" data-scene="stars">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ji-Xuan He</title>
-<meta name="description" content="Ji-Xuan He — Ph.D. student at Xi'an Jiaotong University, working on low-light image super-resolution and hyperspectral image reconstruction.">
-<script>
-  /* Pick the language before first paint: ?lang= in the URL > saved choice > browser language. */
-  (function () {
-    var root = document.documentElement, saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var lang = new URLSearchParams(location.search).get('lang') || saved;
-    if (lang !== 'en' && lang !== 'zh') lang = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
-    root.setAttribute('data-lang', lang);
-    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  })();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Non-blocking: if Google Fonts is slow or unreachable, the system fonts below are used. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap"></noscript>
-<style>
-  :root {
-    --text: #222;
-    --muted: #666;
-    --accent: #8b1a1a;
-    --border: #e5e5e5;
-    --serif: "Lora", Georgia, "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--text);
-    background: #fff;
-  }
-  html[data-lang="zh"] body { line-height: 1.8; }
-  /* Each translatable piece exists in both languages; the inactive one is hidden. */
-  html:not([data-lang="zh"]) .zh,
-  html[data-lang="zh"] .en { display: none !important; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  sup { line-height: 0; }
-  .container { max-width: 840px; margin: 0 auto; padding: 20px 24px 64px; }
-
-  /* Language switch */
-  .topbar { display: flex; justify-content: flex-end; }
-  .lang-toggle {
-    padding: 2px 12px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: none;
-    color: var(--muted);
-    font: 13px/1.6 var(--sans);
-    cursor: pointer;
-  }
-  .lang-toggle:hover { color: var(--text); border-color: #bbb; }
-
-  /* Intro */
-  .intro { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: start; margin-top: 8px; }
-  .name { margin: 0 0 2px; font-size: 32px; font-weight: 600; letter-spacing: 0.2px; }
-  .role { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-  .intro p.bio { margin: 0 0 12px; }
-  .links { margin: 16px 0 0; font: 14px var(--sans); }
-  .links .sep { color: #bbb; margin: 0 6px; }
-  .photo { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; margin-top: 8px; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transform-origin: 56% 36%; display: block; }
-
-  /* Sections */
-  section { margin-top: 40px; }
-  h2 { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 20px; font-weight: 600; }
-  .note { margin: -4px 0 8px; color: var(--muted); font: 13px var(--sans); }
-  .date { color: var(--muted); font: 13px/1.9 var(--sans); }
-  .dated { margin: 0; padding: 0; list-style: none; font-size: 15px; }
-  .dated li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 3px 0; }
-
-  /* Publications and projects */
-  .pub { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; }
-  .pub + .pub { border-top: 1px solid #f2f2f2; }
-  .thumb { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 4px; background: #fff; overflow: hidden; }
-  .thumb img { width: 100%; height: 100%; padding: 4px; object-fit: contain; display: block; }
-  .title { display: block; margin-bottom: 2px; color: var(--text); font-weight: 600; line-height: 1.45; }
-  a.title:hover { color: var(--accent); text-decoration: none; }
-  .authors { color: var(--muted); font-size: 14px; }
-  .authors b { color: var(--text); font-weight: 600; }
-  .venue { font-size: 14px; font-style: italic; }
-  .venue strong { color: var(--accent); font-style: normal; }
-  .plinks { margin-top: 2px; font: 13px var(--sans); }
-  .plinks a { margin-right: 10px; }
-  .summary { margin: 6px 0 0; font-size: 14px; }
-  .project { padding: 10px 0; }
-  .exp { padding: 6px 0; }
-  .exp-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; }
-  .exp-head b { font-weight: 600; }
-  .exp-goal { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-  .exp-points { margin: 6px 0 0; padding-left: 20px; font-size: 14px; }
-  .exp-points li { margin: 4px 0; }
-  .exp-points b { font-weight: 600; }
-
-  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font: 12px var(--sans); text-align: center; }
-
-  @media (max-width: 640px) {
-    .container { padding: 16px 16px 48px; }
-    .intro { grid-template-columns: 1fr; gap: 12px; }
-    .photo { order: -1; width: 112px; height: 112px; margin-top: 0; }
-    .pub { grid-template-columns: 1fr; gap: 10px; }
-    .thumb { max-width: 360px; }
-    .dated li { grid-template-columns: 80px minmax(0, 1fr); }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ji-Xuan He 何继轩 | Xi'an Jiaotong University</title>
+  <meta name="description" content="Ji-Xuan He (何继轩), Ph.D. student in Computer Science at Xi'an Jiaotong University. Research interests include computer vision, multimodal learning, and AI agents.">
+  <link rel="icon" href="assets/icon.svg">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search);
+      let lang = query.get('lang');
+      try {
+        lang ||= localStorage.getItem('lang');
+        if (localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark';
+      } catch {}
+      if (lang === 'zh') { root.lang = 'zh-CN'; root.dataset.lang = 'zh'; }
+      if (query.get('view') === 'cv') root.classList.add('cv');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+  <script defer src="scene.js"></script>
 </head>
 <body>
-<div class="container">
-
-  <div class="topbar">
-    <button class="lang-toggle" id="lang-toggle" type="button"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
-  </div>
-
-  <header class="intro">
-    <div>
-      <h1 class="name">Ji-Xuan He</h1>
-      <p class="role"><span class="en">Ph.D. Student, Xi'an Jiaotong University</span><span class="zh">西安交通大学 · 博士研究生</span></p>
-      <p class="bio en">
-        I am a Ph.D. student at the School of Computer Science and Technology,
-        <a href="http://www.xjtu.edu.cn/" target="_blank" rel="noopener">Xi'an Jiaotong University</a>, which I joined in 2026
-        through direct Ph.D. enrollment. Before that, I received my B.Eng. from
-        <a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener">Hefei University of Technology</a>.
-      </p>
-      <p class="bio zh">
-        我是<a href="http://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>计算机科学与技术学院的直博生，2026 年入学；本科毕业于<a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener">合肥工业大学</a>。
-      </p>
-      <p class="bio en">
-        My research focuses on computer vision, particularly <strong>low-light image super-resolution</strong> and
-        <strong>hyperspectral image reconstruction</strong>. I am also interested in physics-informed degradation modeling,
-        learning with limited paired data, and vision-language agents. Please feel free to reach out about related topics or
-        potential collaborations.
-      </p>
-      <p class="bio zh">
-        研究方向为计算机视觉，主要关注<strong>低光照图像超分辨率</strong>与<strong>高光谱图像重建</strong>，也关注物理先验的退化建模、有限配对数据学习以及视觉-语言智能体。欢迎就相关方向交流与合作。
-      </p>
-      <p class="links">
-        <a href="mailto:jixuanhe.xjtu@gmail.com"><span class="en">Email</span><span class="zh">邮箱</span></a><span class="sep">/</span><a href="https://scholar.google.com/" target="_blank" rel="noopener"><span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a><span class="sep">/</span><a href="https://github.com/Ji-XuanHe" target="_blank" rel="noopener">GitHub</a><span class="sep">/</span><a href="assets/cv.pdf" target="_blank" rel="noopener"><span class="en">CV</span><span class="zh">简历</span></a>
-      </p>
+  <!-- Lucide icons: assets/lucide-license.txt -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="skip-back" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></symbol>
+    <symbol id="skip-forward" viewBox="0 0 24 24"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 0-3.432z"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6m0-6 6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="wave-icon" viewBox="0 0 24 24"><path d="M2 6c1.5 0 3 .5 5 2s3.5 2 5 2 3-.5 5-2 3.5-2 5-2"/><path d="M2 12c1.5 0 3 .5 5 2s3.5 2 5 2 3-.5 5-2 3.5-2 5-2"/><path d="M2 18c1.5 0 3 .5 5 2s3.5 2 5 2 3-.5 5-2 3.5-2 5-2"/></symbol>
+    <symbol id="folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-3a2 2 0 0 1 1.8-1H20a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.7 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2A2 2 0 0 0 12.1 6H18a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .7a11.61 11.61 0 0 0-3.67 22.62c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19.93-.26 1.93-.39 2.89-.39.99 0 1.98.13 2.91.39 2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.41.36.78 1.07.78 2.16v3.18c0 .31.2.68.8.56A11.61 11.61 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#about"><span class="en">Skip to profile</span><span class="zh">跳到个人简介</span></a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#about" aria-label="Ji-Xuan He"><img src="assets/monogram.svg" alt="" width="95" height="43"></a>
+      <nav id="primary" aria-label="Main">
+        <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">关于我</span></a>
+        <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
+        <a href="#awards" data-archive="awards"><span class="en">Awards</span><span class="zh">竞赛与荣誉</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+        <a href="#projects"><span class="en">Projects</span><span class="zh">开源项目</span></a>
+      </nav>
+      <div class="utilities" hidden>
+        <button id="language" type="button"><svg class="icon"><use href="#languages"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+        <button id="motion" class="icon-button" type="button" hidden><svg class="icon"><use href="#wave-icon"/></svg></button>
+        <button id="theme" type="button" class="icon-button"><svg class="icon moon"><use href="#moon"/></svg><svg class="icon sun"><use href="#sun"/></svg></button>
+        <button id="menu" type="button" class="icon-button" aria-controls="primary" aria-expanded="false" data-en="Menu" data-zh="导航菜单"><svg class="icon"><use href="#menu-icon"/></svg></button>
+      </div>
     </div>
-    <div class="photo"><img src="assets/photo.png" alt="Ji-Xuan He" width="940" height="939"></div>
   </header>
-
-  <section>
-    <h2><span class="en">Education</span><span class="zh">教育经历</span></h2>
-    <ul class="dated">
-      <li><span class="date"><span class="en">2026 – now</span><span class="zh">2026 – 至今</span></span><span><span class="en">Ph.D. in Computer Science, Xi'an Jiaotong University (direct Ph.D.)</span><span class="zh">西安交通大学，计算机科学与技术，博士（直博）</span></span></li>
-      <li><span class="date">2022 – 2026</span><span><span class="en">B.Eng., Hefei University of Technology</span><span class="zh">合肥工业大学，工学学士</span></span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2><span class="en">News</span><span class="zh">动态</span></h2>
-    <ul class="dated">
-      <li><span class="date">2026.04</span><span><span class="en">🎉 ICME 2026 acceptance notification.</span><span class="zh">🎉 收到 ICME 2026 录用通知。</span></span></li>
-    </ul>
-  </section>
-
-  <section>
-    <h2><span class="en">Publications</span><span class="zh">论文</span></h2>
-    <p class="note"><span class="en">&dagger; Equal contribution &nbsp;·&nbsp; * Corresponding author</span><span class="zh">&dagger; 共同第一作者 &nbsp;·&nbsp; * 通讯作者</span></p>
-
-    <div class="pub">
-      <a class="thumb" href="assets/omnihsr-framework.png" target="_blank" rel="noopener"><img src="assets/omnihsr-framework.png" alt="OmniHSR framework" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators</a>
-        <div class="authors"><b>Ji-Xuan He</b>, Guohang Zhuang, Bo Junge, Tingyi Li, Chen Ling, Miaomiao Cai, Yanan Qiao<sup>*</sup>, Xiujin Liu, Junfeng Fang</div>
-        <div class="venue"><span class="en">Under review</span><span class="zh">审稿中</span></div>
-        <div class="plinks"><a href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">[arXiv]</a><a href="https://arxiv.org/pdf/2609.39926" target="_blank" rel="noopener">[PDF]</a></div>
-        <p class="summary en">One model for cross-sensor, arbitrary-scale hyperspectral super-resolution that predicts band-shared spatial operators instead of spectral values.</p>
-        <p class="summary zh">预测各波段共享的空间算子而非光谱值，用一个模型实现跨传感器、任意倍率的高光谱超分辨率。</p>
+  <div class="cv-tools wrap">
+    <a href="index.html"><svg class="icon"><use href="#arrow-left"/></svg><span class="en">Homepage</span><span class="zh">个人主页</span></a>
+    <button id="print" type="button"><svg class="icon"><use href="#printer"/></svg><span class="en">Print / Save PDF</span><span class="zh">打印或保存为 PDF</span></button>
+  </div>
+  <main>
+    <section class="hero" id="about" aria-labelledby="name" tabindex="-1">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <div class="wrap composition">
+        <div class="intro">
+          <div class="location"><svg class="icon"><use href="#map-pin"/></svg><span class="en">Xi’an, China</span><span class="zh">中国，西安</span></div>
+          <h1 id="name"><span lang="en">Ji-Xuan He</span> <span class="autograph" lang="zh-CN">何继轩</span></h1>
+          <p class="position en">Ph.D. Student in Computer Science<br><a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener">Xi’an Jiaotong University</a></p>
+          <p class="position zh"><a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener">西安交通大学</a>计算机科学与技术学院博士生</p>
+          <p class="bio en">My research focuses on computer vision, multimodal learning, and AI agents.</p>
+          <p class="bio zh">我主要研究计算机视觉、多模态学习和智能体。</p>
+          <div class="contacts">
+            <a class="email" href="mailto:jixuanhe.xjtu@gmail.com" title="jixuanhe.xjtu@gmail.com"><svg class="icon"><use href="#mail"/></svg><span class="en">Email</span><span class="zh">邮件</span></a>
+            <a href="https://github.com/Ji-XuanHe" target="_blank" rel="noopener"><svg class="icon solid"><use href="#github"/></svg>GitHub</a>
+            <a href="https://scholar.google.com/scholar?q=author%3A%22Ji-Xuan+He%22+super-resolution" target="_blank" rel="noopener"><svg class="icon"><use href="#graduation-cap"/></svg><span class="en">Scholar</span><span class="zh">谷歌学术</span></a>
+            <a href="?view=cv" id="cv-link" target="_blank" rel="noopener"><svg class="icon"><use href="#file-text"/></svg><span class="en">CV</span><span class="zh">简历</span></a>
+          </div>
+          <div class="cv-contact">jixuanhe.xjtu@gmail.com &nbsp; · &nbsp; github.com/Ji-XuanHe</div>
+        </div>
+        <figure class="music">
+          <button class="record" type="button" aria-controls="player" disabled>
+            <span class="disc" aria-hidden="true"><span class="label">JXH <small>33⅓</small></span></span>
+            <span class="sleeve">
+              <img class="portrait" width="940" height="939" src="assets/photo.png" fetchpriority="high" alt="Ji-Xuan He">
+              <img class="signature" src="assets/monogram.svg" alt="">
+            </span>
+          </button>
+          <figcaption id="player" hidden>
+            <div class="deck">
+              <button class="track" type="button" aria-haspopup="dialog" aria-controls="songs">
+                <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="track-info" lang="zh-CN">
+                  <span class="track-name"><span id="song" aria-live="polite">天外来物</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></span>
+                  <span class="artist">薛之谦</span>
+                </span>
+              </button>
+              <div class="track-nav">
+                <button id="previous" type="button" class="icon-button" data-en="Previous song" data-zh="上一首"><svg class="icon"><use href="#skip-back"/></svg></button>
+                <button type="button" id="audition" class="icon-button" aria-controls="audio embed"><svg class="icon solid" aria-hidden="true"><use href="#play"/></svg></button>
+                <button id="next" type="button" class="icon-button" data-en="Next song" data-zh="下一首"><svg class="icon"><use href="#skip-forward"/></svg></button>
+              </div>
+              <div class="volume" hidden>
+                <button id="mute" type="button" class="icon-button" aria-controls="audio"><svg class="icon"><use href="#speaker"/></svg></button>
+                <div class="volume-slider"><input id="volume" type="range" min="0" max="100" value="32" data-en="Volume" data-zh="音量"></div>
+              </div>
+            </div>
+            <div class="timeline-audio" hidden>
+              <span id="elapsed">0:00</span>
+              <div class="waveform">
+                <svg viewBox="0 0 384 36" preserveAspectRatio="none" aria-hidden="true"><path id="wave-bars"/><use href="#wave-bars"/></svg>
+                <input id="seek" type="range" min="0" max="1" value="0" step="0.1" data-en="Playback position" data-zh="播放进度" disabled>
+              </div>
+              <span id="duration">–:––</span>
+            </div>
+            <audio id="audio" preload="metadata" hidden></audio>
+            <div id="embed"></div>
+            <div class="player-status" hidden>
+              <span role="status"></span>
+              <button type="button" id="retry" hidden><span class="en">Retry</span><span class="zh">重试</span></button>
+              <a id="open-track" target="_blank" rel="noreferrer"><span class="en">NetEase</span><span class="zh">网易云音乐</span><svg class="icon"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-
-    <div class="pub">
-      <a class="thumb" href="assets/dtp-framework.png" target="_blank" rel="noopener"><img src="assets/dtp-framework.png" alt="DTP framework" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution</a>
-        <div class="authors"><b>Ji-Xuan He</b><sup>&dagger;</sup>, Jia-Cheng Zhao<sup>&dagger;</sup>, Feng-Qi Cui<sup>*</sup>, Jinyang Huang<sup>*</sup>, Yang Liu, Sirui Zhao, Meng Li, Zhi Liu</div>
-        <div class="venue">IEEE International Conference on Multimedia &amp; Expo (<strong>ICME</strong>), 2026</div>
-        <div class="plinks"><a href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">[arXiv]</a><a href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">[Code]</a><a href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">[Dataset]</a></div>
-        <p class="summary en">A frequency-aware framework that decouples luminance and texture, restores each in a dedicated path, and recomposes them for low-light image super-resolution.</p>
-        <p class="summary zh">频率感知框架：将亮度与纹理解耦后分路恢复，再重组完成低光照图像超分辨率。</p>
+    </section>
+    <div class="wrap content">
+      <div class="highlights">
+        <section id="news" aria-labelledby="news-heading">
+          <div class="section-head">
+            <h2 id="news-heading"><span class="en">News</span><span class="zh">近期动态</span></h2>
+            <button class="view-all" type="button" data-archive="news" aria-haspopup="dialog" hidden><span class="en">View all</span><span class="zh">查看全部</span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+          </div>
+          <ul class="news-list entries">
+            <li data-featured><time datetime="2026-09">2026.09</time><div><span class="en">I started my Ph.D. at Xi’an Jiaotong University.</span><span class="zh">在西安交通大学开始攻读博士学位。</span></div></li>
+            <li data-featured><time datetime="2026-09">2026.09</time><div><span class="en">Our <a href="#omnihsr">OmniHSR</a> preprint is now on arXiv.</span><span class="zh"><a href="#omnihsr">OmniHSR</a> 预印本在 arXiv 发布。</span></div></li>
+            <li data-featured><time datetime="2026-07">2026.07</time><div><span class="en">I wrapped up my internship at <a href="#experience">K2-Lab</a>.</span><span class="zh">结束在 <a href="#experience">K2-Lab</a> 的算法实习，交付视频分析系统。</span></div></li>
+            <li><time datetime="2026-06">2026.06</time><div><span class="en">I released a <a href="#projects">multimodal learning roadmap</a> and its companion code, nano-mllm.</span><span class="zh">开源<a href="#projects">多模态大模型学习路线</a>与配套代码 nano-mllm。</span></div></li>
+            <li data-featured><time datetime="2026-04">2026.04</time><div><span class="en"><a href="#dtp">DTP</a> was accepted to IEEE ICME 2026.</span><span class="zh">论文 <a href="#dtp">DTP</a> 被 IEEE ICME 2026 录用。</span></div></li>
+            <li><time datetime="2026-03">2026.03</time><div><span class="en">We released the <a href="#dtp">DTP</a> preprint, code and dataset.</span><span class="zh">发布 <a href="#dtp">DTP</a> 预印本，开放代码和数据集。</span></div></li>
+            <li><time datetime="2026-01">2026.01</time><div><span class="en">We released <a href="#sr2net">SR²-Net</a> and its code. I joined K2-Lab as an algorithm intern.</span><span class="zh">发布 <a href="#sr2net">SR²-Net</a> 预印本与代码，加入 K2-Lab 担任算法实习生。</span></div></li>
+          </ul>
+        </section>
+        <section id="awards" aria-labelledby="awards-heading">
+          <div class="section-head">
+            <h2 id="awards-heading"><span class="en">Honors &amp; Awards</span><span class="zh">竞赛与荣誉</span></h2>
+            <button class="view-all" type="button" data-archive="awards" aria-haspopup="dialog" hidden><span class="en">View all</span><span class="zh">查看全部</span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+          </div>
+          <ul class="award-list entries">
+            <li data-category="honor" data-featured><time datetime="2026-06">2026<span class="detail">.06</span></time><div><span class="en">Outstanding Graduate of Anhui Province</span><span class="zh">安徽省优秀毕业生</span></div></li>
+            <li data-category="honor"><time datetime="2026-06">2026.06</time><div><span class="en">Outstanding Graduate, Hefei University of Technology</span><span class="zh">合肥工业大学优秀毕业生</span></div></li>
+            <li data-category="scholarship"><time datetime="2025-12">2025.12</time><div><span class="en">National Encouragement Scholarship</span><span class="zh">国家励志奖学金</span></div></li>
+            <li data-category="scholarship"><time datetime="2025-12">2025.12</time><div><span class="en">University Second-Class Scholarship</span><span class="zh">校二等奖学金</span></div></li>
+            <li data-category="honor"><time datetime="2025-12">2025.12</time><div><span class="en">University Outstanding Merit Student</span><span class="zh">校优秀三好学生</span></div></li>
+            <li data-category="honor"><time datetime="2025-12">2025.12</time><div><span class="en">University Merit Student</span><span class="zh">三好学生</span></div></li>
+            <li data-category="competition"><time>2025</time><div><span class="en">Anhui College Student Innovation Competition · Higher Education Track</span><span class="zh">安徽省大学生创新大赛 · 高教主赛道</span><strong><span class="en">Provincial Gold</span><span class="zh">省级金奖</span></strong></div></li>
+            <li data-category="competition" data-featured><time>2025</time><div><span class="en">China Robotics and AI Competition</span><span class="zh">中国机器人及人工智能大赛</span><strong><span class="en">National 2nd Prize</span><span class="zh">全国二等奖</span></strong></div></li>
+            <li data-category="honor"><time>2025</time><div><span class="en">Anhui Undergraduate Innovation and Entrepreneurship Training Program</span><span class="zh">安徽省大学生创新创业训练计划项目</span><strong><span class="en">Outstanding Project</span><span class="zh">省级优秀结题</span></strong></div></li>
+            <li data-category="competition" data-featured><time>2024</time><div><span class="en">National Collegiate Computing Challenge<span class="detail"> · Programming</span></span><span class="zh">全国高校计算机能力挑战赛 · 程序设计</span><strong><span class="en">National 1st Prize</span><span class="zh">全国一等奖</span></strong></div></li>
+            <li data-category="scholarship"><time datetime="2024-12">2024.12</time><div><span class="en">National Encouragement Scholarship</span><span class="zh">国家励志奖学金</span></div></li>
+            <li data-category="scholarship"><time datetime="2024-12">2024.12</time><div><span class="en">University Second-Class Scholarship</span><span class="zh">校二等奖学金</span></div></li>
+            <li data-category="honor"><time datetime="2024-12">2024.12</time><div><span class="en">University Outstanding Student Leader</span><span class="zh">校优秀学生干部</span></div></li>
+            <li data-category="honor"><time datetime="2024-12">2024.12</time><div><span class="en">University Merit Student</span><span class="zh">三好学生</span></div></li>
+            <li data-category="competition"><time>2024</time><div><span class="en">Anhui College Student Innovation Competition</span><span class="zh">安徽省大学生创新大赛</span><strong><span class="en">Provincial Gold</span><span class="zh">省级金奖</span></strong></div></li>
+            <li data-category="competition"><time>2024</time><div><span class="en">19th National College Student Transportation Science and Technology Competition</span><span class="zh">第十九届全国大学生交通运输科技大赛</span><strong><span class="en">National Merit Award</span><span class="zh">国家优秀奖</span></strong></div></li>
+            <li data-category="competition"><time>2024</time><div><span class="en">14th Collegiate E-Commerce Innovation, Creativity and Entrepreneurship Challenge</span><span class="zh">第十四届全国大学生电子商务“创新、创意及创业”挑战赛</span><strong><span class="en">University Grand Prize</span><span class="zh">校级特等奖</span></strong></div></li>
+            <li data-category="scholarship" data-featured><time datetime="2023-12">2023<span class="detail">.12</span></time><div><span class="en">National Scholarship<span class="detail">, 2022–2023</span></span><span class="zh">国家奖学金<span class="detail">（2022–2023 学年）</span></span></div></li>
+            <li data-category="scholarship"><time datetime="2023-12">2023.12</time><div><span class="en">University First-Class Scholarship</span><span class="zh">校一等奖学金</span></div></li>
+            <li data-category="honor"><time datetime="2023-12">2023.12</time><div><span class="en">University Outstanding Merit Student</span><span class="zh">校优秀三好学生</span></div></li>
+            <li data-category="honor"><time datetime="2023-12">2023.12</time><div><span class="en">University Merit Student</span><span class="zh">三好学生</span></div></li>
+            <li data-category="competition"><time>2023</time><div><span class="en">National Collegiate Computing Challenge · Artificial Intelligence</span><span class="zh">全国高校计算机能力挑战赛 · 人工智能</span><strong><span class="en">National 2nd Prize</span><span class="zh">全国二等奖</span></strong></div></li>
+            <li data-category="competition"><time>2023</time><div><span class="en">National Collegiate Computing Challenge · Programming</span><span class="zh">全国高校计算机能力挑战赛 · 程序设计</span><strong><span class="en">National 3rd Prize</span><span class="zh">全国三等奖</span></strong></div></li>
+            <li data-category="competition"><time>2023</time><div><span class="en">9th Anhui “Internet+” College Student Innovation and Entrepreneurship Competition</span><span class="zh">第九届安徽省“互联网+”大学生创新创业大赛</span><strong><span class="en">Provincial Silver</span><span class="zh">省级银奖</span></strong></div></li>
+            <li data-category="competition"><time>2023</time><div><span class="en">15th College Student Mathematics Competition</span><span class="zh">第十五届大学生数学竞赛</span><strong><span class="en">University 3rd Prize</span><span class="zh">校级三等奖</span></strong></div></li>
+            <li data-category="competition"><time>2023</time><div><span class="en">12th Sign Language Choir Competition</span><span class="zh">第十二届手语合唱比赛</span><strong><span class="en">University 3rd Prize</span><span class="zh">校级三等奖</span></strong></div></li>
+            <li data-category="competition"><time>2022</time><div><span class="en">Hefei University of Technology Ethics Drama Competition</span><span class="zh">合肥工业大学道德情景剧大赛</span><strong><span class="en">University 1st Prize</span><span class="zh">校级一等奖</span></strong></div></li>
+          </ul>
+        </section>
       </div>
-    </div>
+      <section id="publications" class="band">
+        <div class="section-head">
+          <h2><span class="en">Publications &amp; Preprints</span><span class="zh">论文与预印本</span></h2>
+          <span class="note"><span class="en">† Equal contribution &nbsp; · &nbsp; * Corresponding author</span><span class="zh">† 共同第一作者 &nbsp; · &nbsp; * 通讯作者</span></span>
+        </div>
+      <article class="pub" id="omnihsr">
+        <a class="thumb" href="assets/omnihsr-web.webp" data-lightbox="OmniHSR: Cross-Spectral Mapping (CSM) &amp; Continuous Operator-Field Reconstruction (COFR)">
+          <img src="assets/omnihsr-web.webp" width="1400" height="576" alt="OmniHSR framework" loading="lazy">
+        </a>
+        <div>
+          <a class="pub-title" href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators</a>
+          <div class="authors"><span class="me">Ji-Xuan He</span>, Guohang Zhuang, Bo Junge, Tingyi Li, Chen Ling, Miaomiao Cai, Yanan Qiao<sup>*</sup>, Xiujin Liu, Junfeng Fang</div>
+          <div class="venue-line">
+            <span class="badge badge-pre">arXiv:2609.39926</span>
+            <span class="venue-name"><span class="en">Under review, 2026</span><span class="zh">审稿中，2026</span></span>
+          </div>
+          <p class="pub-desc en">
+            A unified cross-sensor, arbitrary-scale hyperspectral super-resolution model predicting band-shared spatial operators via Cross-Spectral Mapping (<b>CSM</b>) and Continuous Operator-Field Reconstruction (<b>COFR</b>). Trained solely on ARAD with <b>0.538M</b> parameters, it outperforms transferred baselines across <b>6 unseen datasets</b> without target-domain adaptation at up to <b>36&times;</b> faster inference.
+          </p>
+          <p class="pub-desc zh">
+            提出预测波段共享空间算子的统一框架，通过跨光谱映射（<b>CSM</b>）与连续算子场重建（<b>COFR</b>）实现跨传感器、任意倍率高光谱超分。仅在 ARAD 上以 <b>0.538M</b> 参数量训练，零目标域适配即在 <b>6 个未见数据集</b>上全面超越迁移基线，推理速度最高提升 <b>36&times;</b>。
+          </p>
+          <div class="pub-footer">
+            <div class="plinks">
+              <a class="plink" href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">arXiv</a>
+              <a class="plink" href="https://arxiv.org/pdf/2609.39926" target="_blank" rel="noopener">PDF</a>
+              <button class="plink bib-toggle" type="button" aria-expanded="false" data-target="bib-omnihsr">BibTeX</button>
+            </div>
+          </div>
+          <div class="bib-box" id="bib-omnihsr">
+            <button class="bib-copy" type="button">Copy</button>
+<pre>@article{he2026omnihsr,
+  title   = {Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators},
+  author  = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Li, Tingyi and Ling, Chen and Cai, Miaomiao and Qiao, Yanan and Liu, Xiujin and Fang, Junfeng},
+  journal = {arXiv preprint arXiv:2609.39926},
+  year    = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
 
-    <div class="pub">
-      <a class="thumb" href="assets/sr2net-pipeline.png" target="_blank" rel="noopener"><img src="assets/sr2net-pipeline.png" alt="SR²-Net pipeline" loading="lazy"></a>
-      <div>
-        <a class="title" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</a>
-        <div class="authors"><b>Ji-Xuan He</b><sup>&dagger;</sup>, Guohang Zhuang<sup>&dagger;</sup>, Bo Junge, Chen Ling, Tingyi Li, Yanan Qiao<sup>*</sup>, Miaomiao Cai, Junfeng Fang</div>
-        <div class="venue"><span class="en">Under review</span><span class="zh">审稿中</span></div>
-        <div class="plinks"><a href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">[arXiv]</a><a href="https://arxiv.org/pdf/2601.21338" target="_blank" rel="noopener">[PDF]</a><a href="https://github.com/JXVision/SR2-Net" target="_blank" rel="noopener">[Code]</a></div>
-        <p class="summary en">SR²-Net, a model-agnostic rectifier that corrects the residual spectral errors of any super-resolution backbone using only its output.</p>
-        <p class="summary zh">SR²-Net：与主干网络无关的光谱校正器，仅依据主干输出即可修正任意超分模型的残余光谱误差。</p>
-      </div>
-    </div>
-  </section>
+      <article class="pub" id="dtp">
+        <a class="thumb" href="assets/dtp-framework.png" data-lightbox="DTP: Frequency-aware Structural Decoupling (FSD), Semantics-specific Dual-path Representation (SDR), and CSR">
+          <img src="assets/dtp-framework.png" alt="DTP framework" loading="lazy">
+        </a>
+        <div>
+          <a class="pub-title" href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution</a>
+          <div class="authors"><span class="me">Ji-Xuan He</span><sup>&dagger;</sup>, Jia-Cheng Zhao<sup>&dagger;</sup>, Feng-Qi Cui<sup>*</sup>, Jinyang Huang<sup>*</sup>, Yang Liu, Sirui Zhao, Meng Li, Zhi Liu</div>
+          <div class="venue-line">
+            <span class="badge badge-acc">ICME 2026</span>
+            <span class="venue-name">IEEE International Conference on Multimedia &amp; Expo, 2026</span>
+          </div>
+          <p class="pub-desc en">
+            A three-stage frequency-aware low-light super-resolution framework integrating Frequency-aware Structural Decoupling (<b>FSD</b>) to separate luminance and high-frequency texture, Semantics-specific Dual-path Representation (<b>SDR</b>) with dedicated bio-inspired enhancement and hierarchical denoising branches, and Cross-frequency Semantic Recomposition (<b>CSR</b>), validated on <b>RELLISUR</b>.
+          </p>
+          <p class="pub-desc zh">
+            提出三阶段频率感知低光照超分框架：通过频率结构解耦（<b>FSD</b>）分离低频亮度与高频纹理，经语义双路表征（<b>SDR</b>）分别进行仿生亮度增强与分层纹理去噪，最终由跨频语义重组（<b>CSR</b>）恢复高分辨率图像，并在 <b>RELLISUR</b> 基准上验证有效性。
+          </p>
+          <div class="pub-footer">
+            <div class="plinks">
+              <a class="plink" href="https://arxiv.org/abs/2603.27301" target="_blank" rel="noopener">arXiv</a>
+              <a class="plink" href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">Code</a>
+              <a class="plink" href="https://github.com/JXVision/DTP" target="_blank" rel="noopener">Dataset</a>
+              <button class="plink bib-toggle" type="button" aria-expanded="false" data-target="bib-dtp">BibTeX</button>
+            </div>
+          </div>
+          <div class="bib-box" id="bib-dtp">
+            <button class="bib-copy" type="button">Copy</button>
+<pre>@inproceedings{he2026dtp,
+  title     = {Dual-Path Learning based on Frequency Structural Decoupling and Regional-Aware Fusion for Low-Light Image Super-Resolution},
+  author    = {He, Ji-Xuan and Zhao, Jia-Cheng and Cui, Feng-Qi and Huang, Jinyang and Liu, Yang and Zhao, Sirui and Li, Meng and Liu, Zhi},
+  booktitle = {IEEE International Conference on Multimedia and Expo (ICME)},
+  year      = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
 
-  <section>
-    <h2><span class="en">Internship</span><span class="zh">实习经历</span></h2>
-    <div class="exp">
-      <div class="exp-head">
-        <span><b class="en">Algorithm Intern</b><b class="zh">算法实习生</b> · <span class="en">K2-Lab</span><span class="zh">杭州攀峰智能科技有限公司</span></span>
-        <span class="date">2026.01 – 2026.07</span>
-      </div>
-      <p class="exp-goal en">Goal: turn viral e-commerce videos into knowledge that downstream video-generation agents can use.</p>
-      <ul class="exp-points en">
-        <li><b>Video-analysis agent.</b> Built from scratch on the company's multi-agent platform: seven tools run a six-stage analysis
-          (strategy blueprint → segment map → key shots → effectiveness → AI reproducibility → learning card), with per-stage schema
-          validation and cross-stage consistency checks, tested both offline and against the real multimodal API.</li>
-        <li><b>Experience distillation.</b> Built an offline training console that re-reviews each analysis with an agent and extracts
-          transferable lessons with applicable / inapplicable conditions and confidence scores; lessons above an 86% confidence threshold
-          are promoted automatically, while uncertain or risk-sensitive ones go to human review.</li>
-        <li><b>Results.</b> Processed 1,219 real e-commerce videos into 5,022 distilled experience entries. The experience library and
-          video analyses were delivered to the team, who incorporated them into the production pipeline.</li>
-      </ul>
-      <p class="exp-goal zh">目标：把爆款带货视频拆解成下游视频生成 Agent 能直接使用的知识。</p>
-      <ul class="exp-points zh">
-        <li><b>视频分析 Agent：</b>在公司多智能体平台上从零搭建，用 7 个工具完成六阶段拆解（策略蓝图 → 推进段 → 关键镜头 → 有效性 → AI 可复现性 → 经验卡），每个阶段都有 schema 校验与跨阶段一致性检查，并分别做了离线测试和真实多模态接口测试。</li>
-        <li><b>经验蒸馏：</b>搭建离线训练台，用 Agent 对拆解结果做二次 Review，提炼出带「适用 / 不适用条件」和置信度的可迁移经验；置信度高于 86% 的自动沉淀，不确定或涉及风险的交给人工审核。</li>
-        <li><b>结果：</b>处理 1219 条真实带货视频，沉淀 5022 条经验；经验库与拆解产物交付团队，由团队落地到生产链路。</li>
-      </ul>
-    </div>
-  </section>
+      <article class="pub" id="sr2net">
+        <a class="thumb" href="assets/sr2net-pipeline.png" data-lightbox="SR²-Net: Hierarchical Spectral-Spatial Synergy Attention (H-S³A) &amp; Mode-Constrained Rectification (MCR)">
+          <img src="assets/sr2net-pipeline.png" alt="SR²-Net pipeline" loading="lazy">
+        </a>
+        <div>
+          <a class="pub-title" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</a>
+          <div class="authors"><span class="me">Ji-Xuan He</span><sup>&dagger;</sup>, Guohang Zhuang<sup>&dagger;</sup>, Bo Junge, Chen Ling, Tingyi Li, Yanan Qiao<sup>*</sup>, Miaomiao Cai, Junfeng Fang</div>
+          <div class="venue-line">
+            <span class="badge badge-pre">arXiv:2601.21338</span>
+            <span class="venue-name"><span class="en">Under review, 2026</span><span class="zh">审稿中，2026</span></span>
+          </div>
+          <p class="pub-desc en">
+            A plug-and-play post-backbone spectral rectifier combining Hierarchical Spectral-Spatial Synergy Attention (<b>H-S&sup3;A</b>) and Mode-Constrained Rectification (<b>MCR</b>) in a learned compact spectral subspace. Across <b>5 CNN, Transformer, and diffusion backbones</b> (30 in-domain settings), one fixed configuration removes <b>22.6%</b> of residual spectral error with only <b>0.048M</b> extra parameters.
+          </p>
+          <p class="pub-desc zh">
+            提出与主干网络无关的即插即用光谱校正器，结合分层空谱协同注意力（<b>H-S&sup3;A</b>）与紧致光谱子空间内的模态约束校正（<b>MCR</b>）。在 <b>5 种 CNN/Transformer/扩散主干</b>共 30 项域内评测中，固定配置仅增加 <b>0.048M</b> 参数即可平均消除 <b>22.6%</b> 的残余光谱误差。
+          </p>
+          <div class="pub-footer">
+            <div class="plinks">
+              <a class="plink" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">arXiv</a>
+              <a class="plink" href="https://arxiv.org/pdf/2601.21338" target="_blank" rel="noopener">PDF</a>
+              <a class="plink" href="https://github.com/JXVision/SR2-Net" target="_blank" rel="noopener">Code</a>
+              <button class="plink bib-toggle" type="button" aria-expanded="false" data-target="bib-sr2net">BibTeX</button>
+            </div>
+          </div>
+          <div class="bib-box" id="bib-sr2net">
+            <button class="bib-copy" type="button">Copy</button>
+<pre>@article{he2026sr2net,
+  title   = {Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution},
+  author  = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Ling, Chen and Li, Tingyi and Qiao, Yanan and Cai, Miaomiao and Fang, Junfeng},
+  journal = {arXiv preprint arXiv:2601.21338},
+  year    = {2026}
+}</pre>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <section>
-    <h2><span class="en">Open Source</span><span class="zh">开源项目</span></h2>
-    <div class="project">
-      <a class="title" href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank" rel="noopener"><span class="en">CV → Multimodal LLM: Interactive Learning Roadmap</span><span class="zh">CV → 多模态大模型：交互式学习路线</span></a>
-      <div class="plinks"><a href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank" rel="noopener">[<span class="en">Demo</span><span class="zh">在线体验</span>]</a><a href="https://github.com/Ji-XuanHe/CV-Multimodal-LLM" target="_blank" rel="noopener">[GitHub]</a></div>
-      <p class="summary en">A 9-week, day-by-day roadmap from deep-learning foundations to multimodal LLMs and vision agents, with <em>nano-mllm</em>: 24 CPU-runnable scripts that build up to a tiny VLM.</p>
-      <p class="summary zh">9 周、按天细化的学习路线，从深度学习基础到多模态大模型与视觉智能体；配套 <em>nano-mllm</em>：24 个可在 CPU 上运行的脚本，逐步搭建出一个微型 VLM。</p>
+      <section class="band" id="experience">
+        <div class="section-head"><h2><span class="en">Experience &amp; Education</span><span class="zh">实习与教育经历</span></h2>
+          <span class="note affiliation"><span class="en">Member of the Communist Party of China</span><span class="zh">政治面貌：中共党员</span></span>
+        </div>
+        <div class="timeline" id="education">
+          <article>
+            <span class="date"><span class="en">2026.09 – Present</span><span class="zh">2026.09 至今</span></span>
+            <div><h3><a href="https://www.xjtu.edu.cn/" target="_blank" rel="noopener"><span class="en">Xi’an Jiaotong University</span><span class="zh">西安交通大学</span><svg class="icon"><use href="#arrow-up-right"/></svg></a></h3>
+              <p class="en">Ph.D. student, School of Computer Science and Technology. Direct admission from my undergraduate program.</p>
+              <p class="zh">计算机科学与技术学院，2026 级直博生。</p>
+            </div>
+          </article>
+          <article>
+            <span class="date">2026.01 – 2026.07</span>
+            <div><h3><span class="en">K2-Lab · Algorithm Intern</span><span class="zh">K2-Lab · 算法实习生</span></h3>
+              <p class="en">At Hangzhou Panfeng Intelligent Technology, I built a multi-agent system that breaks down videos into shots and extracts reusable editing decisions. We used it to turn 1,219 videos into 5,022 entries for a video generation pipeline.</p>
+              <p class="zh">在杭州攀峰智能科技有限公司，我搭建了多智能体视频分析系统，拆解关键镜头，提取可复用的剪辑经验。系统从 1,219 条视频中提炼了 5,022 条经验，已用于下游视频生成。</p>
+              <details><summary><span class="en">Technical details</span><span class="zh">技术细节</span></summary>
+                <p class="en">The six-stage pipeline used seven tools to analyze strategy, progression, key shots, effectiveness and reproducibility, then summarize the findings. I implemented schema checks at each stage and consistency checks between stages. An offline review console routed uncertain or risk-sensitive entries to people for review and automatically accepted low-risk entries above 86% confidence.</p>
+                <p class="zh">六阶段流水线调用 7 个工具，分析策略、推进段、关键镜头、有效性和可复现性，最后整理成经验卡。每个阶段检查输出结构，跨阶段核对一致性。离线评审台自动收录置信度超过 86% 的低风险经验，其余交给人工复核。</p>
+              </details>
+            </div>
+          </article>
+          <article>
+            <span class="date">2022 – 2026</span>
+            <div><h3><a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener"><span class="en">Hefei University of Technology</span><span class="zh">合肥工业大学</span><svg class="icon"><use href="#arrow-up-right"/></svg></a></h3>
+              <p class="en">B.Eng. in Intelligent Science and Technology.</p><p class="zh">智能科学与技术专业，工学学士。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="band" id="projects">
+        <div class="section-head"><h2><span class="en">Open Source</span><span class="zh">开源项目</span></h2></div>
+        <div class="projects">
+          <article>
+            <h3><a href="https://ji-xuanhe.github.io/CV-Multimodal-LLM/" target="_blank" rel="noopener"><span class="en">CV to Multimodal LLMs</span><span class="zh">从计算机视觉到多模态大模型</span><svg class="icon"><use href="#arrow-up-right"/></svg></a></h3>
+            <p class="en">A nine-week course from deep learning fundamentals to vision agents. The companion project, nano-mllm, includes 24 CPU-friendly examples covering autograd, post-training and visual token compression.</p>
+            <p class="zh">从深度学习基础到多模态大模型和视觉智能体的九周课程。配套的 nano-mllm 包含 24 个能在 CPU 上运行的示例，涵盖自动微分、后训练和视觉词元压缩。</p>
+            <a class="source" href="https://github.com/Ji-XuanHe/CV-Multimodal-LLM" target="_blank" rel="noopener"><svg class="icon solid"><use href="#github"/></svg>GitHub</a>
+          </article>
+          <article>
+            <h3><a href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener">ccg-paper<svg class="icon"><use href="#arrow-up-right"/></svg></a></h3>
+            <p class="en">A research writing toolkit that coordinates Claude Code, Codex and Gemini for drafting, peer review and rebuttals, with checks at each stage.</p>
+            <p class="zh">一个协同科研写作工具，编排 Claude Code、Codex 和 Gemini 完成论文撰写、模拟审稿与审稿回复，逐阶段检查输出。</p>
+            <a class="source" href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener"><svg class="icon solid"><use href="#github"/></svg>GitHub</a>
+          </article>
+        </div>
+      </section>
     </div>
-    <div class="project">
-      <a class="title" href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener">CCG-Paper: <span class="en">Multi-Model Collaborative System for Conference Paper Writing</span><span class="zh">面向顶会论文写作的多模型协作系统</span></a>
-      <div class="plinks"><a href="https://github.com/Ji-XuanHe/ccg-paper" target="_blank" rel="noopener">[GitHub]</a></div>
-      <p class="summary en">Claude Code, Codex, and Gemini working together on paper writing, reviewing, and rebuttal, with built-in quality gates.</p>
-      <p class="summary zh">让 Claude Code、Codex 与 Gemini 协作完成论文写作、审稿与 rebuttal，并内置质量关卡。</p>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="en">Honors &amp; Awards</span><span class="zh">荣誉奖项</span></h2>
-    <ul class="dated">
-      <li><span class="date">2026</span><span><span class="en">Direct Ph.D. admission, Xi'an Jiaotong University</span><span class="zh">西安交通大学直博录取</span></span></li>
-      <li><span class="date">2023</span><span><span class="en">National Scholarship (2022–2023)</span><span class="zh">国家奖学金（2022–2023 学年）</span></span></li>
-    </ul>
-  </section>
-
-  <footer>
-    © 2026 Ji-Xuan He &nbsp;·&nbsp; <span class="en">Last updated: October 2026</span><span class="zh">最后更新：2026 年 10 月</span>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Ji-Xuan He</span>
+    <div><a href="mailto:jixuanhe.xjtu@gmail.com">jixuanhe.xjtu@gmail.com</a><button type="button" class="icon-button" id="copy-email" data-en="Copy email address" data-zh="复制邮箱" hidden><svg class="icon"><use href="#copy"/></svg></button></div>
+    <a href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg class="icon"><use href="#arrow-up"/></svg></a>
   </footer>
-</div>
 
-<script>
-  document.getElementById('lang-toggle').addEventListener('click', function () {
-    var root = document.documentElement;
-    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    root.setAttribute('data-lang', next);
-    root.lang = next === 'zh' ? 'zh-CN' : 'en';
-    try { localStorage.setItem('lang', next); } catch (e) {}
-    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
-  });
-</script>
+  <dialog id="archive" aria-labelledby="archive-title">
+    <div class="dialog-head">
+      <h2 id="archive-title"></h2>
+      <button class="icon-button close" type="button" data-en="Close" data-zh="关闭"><svg class="icon"><use href="#x"/></svg></button>
+    </div>
+    <div class="filters" role="group" aria-label="Awards">
+      <button type="button" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+      <button type="button" data-filter="competition" aria-pressed="false"><span class="en">Competitions</span><span class="zh">竞赛</span></button>
+      <button type="button" data-filter="honor" aria-pressed="false"><span class="en">Honors</span><span class="zh">荣誉</span></button>
+      <button type="button" data-filter="scholarship" aria-pressed="false"><span class="en">Scholarships</span><span class="zh">奖学金</span></button>
+    </div>
+    <div class="archive-body" tabindex="0"></div>
+  </dialog>
+  <dialog id="songs" aria-labelledby="songs-heading">
+    <div class="dialog-head">
+      <h2 id="songs-heading"><span class="en">On my turntable</span><span class="zh">我的唱片架</span></h2>
+      <button class="icon-button close" type="button" data-en="Close" data-zh="关闭"><svg class="icon"><use href="#x"/></svg></button>
+    </div>
+    <p class="en">Seven of my favorite songs by Joker Xue (薛之谦).</p>
+    <p class="zh">薛之谦的歌里，我挑了最想分享的七首。</p>
+    <div class="song-list">
+      <button type="button" data-scene="stars" data-netease="1463165983" data-apple="1787447447?i=1787447448" aria-pressed="true"><span lang="zh-CN">天外来物</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="wind" data-netease="1307334195" data-apple="1787448185?i=1787448425" aria-pressed="false"><span lang="zh-CN">违背的青春</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="fox" data-netease="525241230" data-apple="1787448185?i=1787448197" aria-pressed="false"><span lang="zh-CN">狐狸</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="snow" data-netease="169185" data-apple="1789061389?i=1789061392" aria-pressed="false"><span lang="zh-CN">认真的雪</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="echo" data-netease="1982706733" data-apple="1787448335?i=1787448336" aria-pressed="false"><span lang="zh-CN">无数</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="glow" data-netease="2064033095" data-apple="1787930095?i=1787930236" aria-pressed="false"><span lang="zh-CN">念</span><svg class="icon"><use href="#check"/></svg></button>
+      <button type="button" data-scene="breeze" data-netease="516657051" data-apple="1787509715?i=1787509720" aria-pressed="false"><span lang="zh-CN">像风一样</span><svg class="icon"><use href="#check"/></svg></button>
+    </div>
+    <div class="song-actions">
+      <a id="netease" target="_blank" rel="noreferrer"><svg class="icon"><use href="#headphones"/></svg><span class="en">NetEase</span><span class="zh">网易云音乐</span><svg class="icon"><use href="#arrow-up-right"/></svg></a>
+      <a id="listen" target="_blank" rel="noreferrer">Apple Music<svg class="icon"><use href="#arrow-up-right"/></svg></a>
+    </div>
+    <div class="song-actions library" hidden>
+      <button id="pick-files" type="button" aria-describedby="file-status"><svg class="icon"><use href="#folder-open"/></svg><span class="en">Import audio</span><span class="zh">导入本地音乐</span></button>
+      <button id="forget-files" type="button" hidden><svg class="icon"><use href="#x"/></svg><span class="en">Clear copies</span><span class="zh">清除副本</span></button>
+      <input type="file" id="local-files" multiple accept="audio/*,.mp3,.m4a,.wav,.flac,.ogg" hidden>
+    </div>
+    <output id="file-status" role="status"></output>
+  </dialog>
+  <dialog id="figure" aria-labelledby="caption">
+    <img alt="">
+    <div><span id="caption"></span><button type="button" class="icon-button close" data-en="Close" data-zh="关闭"><svg class="icon"><use href="#x"/></svg></button></div>
+  </dialog>
+  <output class="toast" role="status"></output>
 </body>
 </html>

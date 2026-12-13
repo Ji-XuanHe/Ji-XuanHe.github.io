@@ -1,2 +1,9 @@
 # macOS
 .DS_Store
+
+# Private playback settings and audio stay off the published site.
+/music.local.js
+*.ncm
+*.mp3
+*.flac
+*.m4a
