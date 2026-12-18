@@ -185,6 +185,7 @@ h2::after { content: '.'; color: var(--signal); }
 .view-all .icon, h3 .icon, footer .icon, #listen .icon { width: 17px; height: 17px; }
 .entries li { display: grid; gap: 20px; grid-template-columns: 68px 1fr; align-items: baseline; padding: 9px 0; color: var(--body); }
 .entries { font-size: .983rem; }
+.news-list li > div { text-wrap: balance; }
 time, .date { font-variant-numeric: tabular-nums; }
 .entries a { color: var(--red); font-weight: 600; }
 .entries strong { display: inline-block; font-size: .88em; font-weight: 550; color: var(--red); }

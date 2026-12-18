@@ -150,8 +150,10 @@
             <button class="view-all" type="button" data-archive="news" aria-haspopup="dialog" hidden><span class="en">View all</span><span class="zh">查看全部</span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
           </div>
           <ul class="news-list entries">
+            <li data-featured><time datetime="2026-12">2026.12</time><div><span class="en"><a href="#omnihsr">OmniHSR</a> was accepted to ICLR&nbsp;2027.</span><span class="zh">论文 <a href="#omnihsr">OmniHSR</a> 被 ICLR&nbsp;2027 录用。</span></div></li>
+            <li data-featured><time datetime="2026-12">2026.12</time><div><span class="en"><a href="#sr2net">SR²-Net</a> was accepted to ICLR&nbsp;2027.</span><span class="zh">论文 <a href="#sr2net">SR²-Net</a> 被 ICLR&nbsp;2027 录用。</span></div></li>
             <li data-featured><time datetime="2026-09">2026.09</time><div><span class="en">I started my Ph.D. at Xi’an Jiaotong University.</span><span class="zh">在西安交通大学开始攻读博士学位。</span></div></li>
-            <li data-featured><time datetime="2026-09">2026.09</time><div><span class="en">Our <a href="#omnihsr">OmniHSR</a> preprint is now on arXiv.</span><span class="zh"><a href="#omnihsr">OmniHSR</a> 预印本在 arXiv 发布。</span></div></li>
+            <li><time datetime="2026-09">2026.09</time><div><span class="en">Our <a href="#omnihsr">OmniHSR</a> preprint is now on arXiv.</span><span class="zh"><a href="#omnihsr">OmniHSR</a> 预印本在 arXiv 发布。</span></div></li>
             <li data-featured><time datetime="2026-07">2026.07</time><div><span class="en">I wrapped up my internship at <a href="#experience">K2-Lab</a>.</span><span class="zh">结束在 <a href="#experience">K2-Lab</a> 的算法实习，交付视频分析系统。</span></div></li>
             <li><time datetime="2026-06">2026.06</time><div><span class="en">I released a <a href="#projects">multimodal learning roadmap</a> and its companion code, nano-mllm.</span><span class="zh">开源<a href="#projects">多模态大模型学习路线</a>与配套代码 nano-mllm。</span></div></li>
             <li data-featured><time datetime="2026-04">2026.04</time><div><span class="en"><a href="#dtp">DTP</a> was accepted to IEEE ICME 2026.</span><span class="zh">论文 <a href="#dtp">DTP</a> 被 IEEE ICME 2026 录用。</span></div></li>
@@ -197,7 +199,7 @@
       </div>
       <section id="publications" class="band">
         <div class="section-head">
-          <h2><span class="en">Publications &amp; Preprints</span><span class="zh">论文与预印本</span></h2>
+          <h2><span class="en">Publications</span><span class="zh">学术论文</span></h2>
           <span class="note"><span class="en">† Equal contribution &nbsp; · &nbsp; * Corresponding author</span><span class="zh">† 共同第一作者 &nbsp; · &nbsp; * 通讯作者</span></span>
         </div>
       <article class="pub" id="omnihsr">
@@ -208,8 +210,8 @@
           <a class="pub-title" href="https://arxiv.org/abs/2609.39926" target="_blank" rel="noopener">Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators</a>
           <div class="authors"><span class="me">Ji-Xuan He</span>, Guohang Zhuang, Bo Junge, Tingyi Li, Chen Ling, Miaomiao Cai, Yanan Qiao<sup>*</sup>, Xiujin Liu, Junfeng Fang</div>
           <div class="venue-line">
-            <span class="badge badge-pre">arXiv:2609.39926</span>
-            <span class="venue-name"><span class="en">Under review, 2026</span><span class="zh">审稿中，2026</span></span>
+            <span class="badge badge-acc">ICLR 2027</span>
+            <span class="venue-name">International Conference on Learning Representations&nbsp;·&nbsp;<span class="en">Accepted</span><span class="zh">已录用</span></span>
           </div>
           <p class="pub-desc en">
             A unified cross-sensor, arbitrary-scale hyperspectral super-resolution model predicting band-shared spatial operators via Cross-Spectral Mapping (<b>CSM</b>) and Continuous Operator-Field Reconstruction (<b>COFR</b>). Trained solely on ARAD with <b>0.538M</b> parameters, it outperforms transferred baselines across <b>6 unseen datasets</b> without target-domain adaptation at up to <b>36&times;</b> faster inference.
@@ -226,11 +228,48 @@
           </div>
           <div class="bib-box" id="bib-omnihsr">
             <button class="bib-copy" type="button">Copy</button>
-<pre>@article{he2026omnihsr,
-  title   = {Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators},
-  author  = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Li, Tingyi and Ling, Chen and Cai, Miaomiao and Qiao, Yanan and Liu, Xiujin and Fang, Junfeng},
-  journal = {arXiv preprint arXiv:2609.39926},
-  year    = {2026}
+<pre>@inproceedings{he2027omnihsr,
+  title     = {Super-Resolving Unseen Hyperspectral Sensors at Any Scale via Spatial Operators},
+  author    = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Li, Tingyi and Ling, Chen and Cai, Miaomiao and Qiao, Yanan and Liu, Xiujin and Fang, Junfeng},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" id="sr2net">
+        <a class="thumb" href="assets/sr2net-pipeline.png" data-lightbox="SR²-Net: Hierarchical Spectral-Spatial Synergy Attention (H-S³A) &amp; Mode-Constrained Rectification (MCR)">
+          <img src="assets/sr2net-pipeline.png" alt="SR²-Net pipeline" loading="lazy">
+        </a>
+        <div>
+          <a class="pub-title" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</a>
+          <div class="authors"><span class="me">Ji-Xuan He</span><sup>&dagger;</sup>, Guohang Zhuang<sup>&dagger;</sup>, Bo Junge, Chen Ling, Tingyi Li, Yanan Qiao<sup>*</sup>, Miaomiao Cai, Junfeng Fang</div>
+          <div class="venue-line">
+            <span class="badge badge-acc">ICLR 2027</span>
+            <span class="venue-name">International Conference on Learning Representations&nbsp;·&nbsp;<span class="en">Accepted</span><span class="zh">已录用</span></span>
+          </div>
+          <p class="pub-desc en">
+            A plug-and-play post-backbone spectral rectifier combining Hierarchical Spectral-Spatial Synergy Attention (<b>H-S&sup3;A</b>) and Mode-Constrained Rectification (<b>MCR</b>) in a learned compact spectral subspace. Across <b>5 CNN, Transformer, and diffusion backbones</b> (30 in-domain settings), one fixed configuration removes <b>22.6%</b> of residual spectral error with only <b>0.048M</b> extra parameters.
+          </p>
+          <p class="pub-desc zh">
+            提出与主干网络无关的即插即用光谱校正器，结合分层空谱协同注意力（<b>H-S&sup3;A</b>）与紧致光谱子空间内的模态约束校正（<b>MCR</b>）。在 <b>5 种 CNN/Transformer/扩散主干</b>共 30 项域内评测中，固定配置仅增加 <b>0.048M</b> 参数即可平均消除 <b>22.6%</b> 的残余光谱误差。
+          </p>
+          <div class="pub-footer">
+            <div class="plinks">
+              <a class="plink" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">arXiv</a>
+              <a class="plink" href="https://arxiv.org/pdf/2601.21338" target="_blank" rel="noopener">PDF</a>
+              <a class="plink" href="https://github.com/JXVision/SR2-Net" target="_blank" rel="noopener">Code</a>
+              <button class="plink bib-toggle" type="button" aria-expanded="false" data-target="bib-sr2net">BibTeX</button>
+            </div>
+          </div>
+          <div class="bib-box" id="bib-sr2net">
+            <button class="bib-copy" type="button">Copy</button>
+<pre>@inproceedings{he2027sr2net,
+  title     = {Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution},
+  author    = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Ling, Chen and Li, Tingyi and Qiao, Yanan and Cai, Miaomiao and Fang, Junfeng},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
 }</pre>
           </div>
         </div>
@@ -268,43 +307,6 @@
   author    = {He, Ji-Xuan and Zhao, Jia-Cheng and Cui, Feng-Qi and Huang, Jinyang and Liu, Yang and Zhao, Sirui and Li, Meng and Liu, Zhi},
   booktitle = {IEEE International Conference on Multimedia and Expo (ICME)},
   year      = {2026}
-}</pre>
-          </div>
-        </div>
-      </article>
-
-      <article class="pub" id="sr2net">
-        <a class="thumb" href="assets/sr2net-pipeline.png" data-lightbox="SR²-Net: Hierarchical Spectral-Spatial Synergy Attention (H-S³A) &amp; Mode-Constrained Rectification (MCR)">
-          <img src="assets/sr2net-pipeline.png" alt="SR²-Net pipeline" loading="lazy">
-        </a>
-        <div>
-          <a class="pub-title" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution</a>
-          <div class="authors"><span class="me">Ji-Xuan He</span><sup>&dagger;</sup>, Guohang Zhuang<sup>&dagger;</sup>, Bo Junge, Chen Ling, Tingyi Li, Yanan Qiao<sup>*</sup>, Miaomiao Cai, Junfeng Fang</div>
-          <div class="venue-line">
-            <span class="badge badge-pre">arXiv:2601.21338</span>
-            <span class="venue-name"><span class="en">Under review, 2026</span><span class="zh">审稿中，2026</span></span>
-          </div>
-          <p class="pub-desc en">
-            A plug-and-play post-backbone spectral rectifier combining Hierarchical Spectral-Spatial Synergy Attention (<b>H-S&sup3;A</b>) and Mode-Constrained Rectification (<b>MCR</b>) in a learned compact spectral subspace. Across <b>5 CNN, Transformer, and diffusion backbones</b> (30 in-domain settings), one fixed configuration removes <b>22.6%</b> of residual spectral error with only <b>0.048M</b> extra parameters.
-          </p>
-          <p class="pub-desc zh">
-            提出与主干网络无关的即插即用光谱校正器，结合分层空谱协同注意力（<b>H-S&sup3;A</b>）与紧致光谱子空间内的模态约束校正（<b>MCR</b>）。在 <b>5 种 CNN/Transformer/扩散主干</b>共 30 项域内评测中，固定配置仅增加 <b>0.048M</b> 参数即可平均消除 <b>22.6%</b> 的残余光谱误差。
-          </p>
-          <div class="pub-footer">
-            <div class="plinks">
-              <a class="plink" href="https://arxiv.org/abs/2601.21338" target="_blank" rel="noopener">arXiv</a>
-              <a class="plink" href="https://arxiv.org/pdf/2601.21338" target="_blank" rel="noopener">PDF</a>
-              <a class="plink" href="https://github.com/JXVision/SR2-Net" target="_blank" rel="noopener">Code</a>
-              <button class="plink bib-toggle" type="button" aria-expanded="false" data-target="bib-sr2net">BibTeX</button>
-            </div>
-          </div>
-          <div class="bib-box" id="bib-sr2net">
-            <button class="bib-copy" type="button">Copy</button>
-<pre>@article{he2026sr2net,
-  title   = {Correcting Spectra Outside the Backbone: A Model-Agnostic Rectifier for Hyperspectral Image Super-Resolution},
-  author  = {He, Ji-Xuan and Zhuang, Guohang and Junge, Bo and Ling, Chen and Li, Tingyi and Qiao, Yanan and Cai, Miaomiao and Fang, Junfeng},
-  journal = {arXiv preprint arXiv:2601.21338},
-  year    = {2026}
 }</pre>
           </div>
         </div>
